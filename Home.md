@@ -5,6 +5,8 @@
 
 This page always refers to the latest version of PSMD. For an older version, run `./psmd.sh -h` on the command line to get usage information.
 
+Make sure to also check the [Frequently Asked Questions](https://github.com/miac-research/psmd/wiki/FAQ).
+
 ## Prerequisites & Dependenciees
 
 In addition to the PSMD script (provided on this page), you will need:
