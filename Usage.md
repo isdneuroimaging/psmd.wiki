@@ -75,6 +75,12 @@ Mandatory arguments:
 
 Type `./psmd.sh -h` for usage information on the command line.
 
-## Version history
+## License & Referencing
 
-Please see the [Github Releases](https://github.com/miac-research/psmd/releases) page.
+The script and accompanying data are provided under the revised BSD (3-clause) license (for details see license file in the download package). The use of the script and/or data needs to be acknowledged through proper citation (see below).
+
+For the PSMD pipeline, cite the [main PSMD paper](https://www.doi.org/10.1002/ana.24758):
+
+> Baykara E, Gesierich B, Adam R, Tuladhar AM, Biesbroek JM, Koek HL, Ropele S, Jouvent E, Alzheimer's Disease Neuroimaging Initiative (ADNI), Chabriat H, Ertl-Wagner B, Ewers M, Schmidt R, de Leeuw FE, Biessels GJ, Dichgans M, Duering M. A novel imaging marker for small vessel disease based on skeletonization of white matter tracts and diffusion histograms. Annals of Neurology 2016 80(4):581-92 [DOI:10.1002/ana.24758](https://www.doi.org/10.1002/ana.24758)
+
+For FSL-TBSS: Follow the guidelines provided at the [TBSS page](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/TBSS)!
