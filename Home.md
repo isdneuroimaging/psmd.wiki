@@ -1,19 +1,28 @@
 # Detailed information on PSMD Usage
 
 > [!CAUTION]
-> Please note that PSMD is not a medical device and for research use only. Any clinical use (e.g. for diagnosis, prognosis or monitoring) is prohibited by law (see e.g. medical device regulation in the EU)
+> Please note that PSMD is not a medical device and for research use only. Any clinical use (e.g. for diagnosis, prognosis or monitoring) is prohibited by law (see e.g. medical device regulation in the EU).
 
-This page always refers to the latest version of PSMD. For an older version, run `./psmd.sh -h` on the command line to get usage information.
+This page always refers to the latest version of PSMD. For an older version, run PSMD with the option `-h` to get usage information for your version.
 
 Make sure to also check the [Frequently Asked Questions](https://github.com/miac-research/psmd/wiki/FAQ).
 
 ## Prerequisites & Dependenciees
 
-In addition to the PSMD script (provided on this page), you will need:
+The recommended method for running PSMD is by using pre-built container images. This approach ensures optimal reproducibility of results. You will need container software, such as Apptainer, which is commonly used in scientific computing environments like HPC clusters. Other options, such as Docker and Podman, will also work.
 
-- Computer with Linux or macOS.
-- An installation of the FMRIB Software Library (FSL), version 6.0 or higher
-- Diffusion imaging data with multiple diffusion directions ("diffusion tensor imaging, DTI")
+First, **pull the pre-built image** from the container repository. The commands below pull the current version. To pull a specific version, substitute `latest` with the desired version tag, e.g. `1.9.0`.
+
+```
+# Using Apptainer:
+apptainer build psmd.sif docker://ghcr.io/miac-research/psmd:latest
+
+# Using Docker:
+docker pull ghcr.io/miac-research/psmd:latest
+docker tag ghcr.io/miac-research/psmd:latest psmd:latest
+```
+
+Although not recommended, you can also run the PSMD script using your local FSL installation (version 6.0.1 and newer).
 
 > [!IMPORTANT] 
 > The terms of the [FSL license](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Licence) apply! But the PSMD tool itself is neither part of nor affiliated with FSL.  
@@ -22,16 +31,19 @@ In addition to the PSMD script (provided on this page), you will need:
 
 - DTI data with at least 20 diffusion directions and a b-value between 700 and 1200 is required. An isotropic resolution around 2 mm is usually best, but other geometries might also work.
 - The use of unprocessed data (in Nifti format) is recommended. The script will perform all pre-processing.
-- As an alternative, already processed fractional anisotropy (FA) and mean diffusivity (MD) can be used as input. However, this is not recommended, since correct pre-processing of data (especially brain extraction) is crucial. Therefore, we recommend to let the script handle pre-processing!
+- As an alternative, already processed fractional anisotropy (FA) and mean diffusivity (MD) can be used as input. However, this is not recommended, since correct pre-processing of data (especially brain extraction) is crucial. Therefore, we recommend to let the script handle pre-processing.
 - DTI data should undergo quick visual inspection to exclude large artefacts. No further human intervention is required in subsequent steps.
-- For Windows, we recommend using the Singularity container together with a virtual machine setup. Please see the [PSMD Singularity Container](https://github.com/miac-research/psmd/tree/main/singularity)
 
 ## Usage
 
 ### Pipeline for unprocessed DTI data:
 
+The following commands show usage with **Apptainer**. Make sure to bind the path with your data into the container with the `-B` command. In the examples below, both the container image (`psmd.sif` file) and the data is in the current working directory `$(pwd)`.  
+
+With **Docker**, use the `docker run --rm` command and mount your data directory e.g. to the container folder `/data` using the option `-v`, e.g. `-v $(pwd):/data`.
+
 ```
-psmd.sh -d <DWI_data> -b <bvals> -r <bvecs> -s <skeleton_mask>
+apptainer run -B $(pwd) psmd.sif -d <DWI_data> -b <bvals> -r <bvecs> -s <skeleton_mask>
 
 Mandatory arguments:
 -d <DWI_data>: Unprocessed DWI data in Nifti format
@@ -43,7 +55,7 @@ Mandatory arguments:
 ### Pipeline for pre-processed (distortion, motion & eddy corrected) DWI data (RECOMMENDED!):
 
 ```
-psmd.sh -p <PP_DWI_data> -b <bvals> -r <bvecs> -s <skeleton_mask>
+apptainer run -B $(pwd) psmd.sif -p <PP_DWI_data> -b <bvals> -r <bvecs> -s <skeleton_mask>
 
 Mandatory arguments:
 -p <PP_DWI_data>: Pre-processed DWI data in Nifti format
@@ -55,7 +67,7 @@ Mandatory arguments:
 ### Pipeline for fully processed and fitted DTI images (FA and MD images):
 
 ```
-psmd.sh [options] -f FA_image -m MD_image -s skeleton_mask_file
+apptainer run -B $(pwd) psmd.sif -f FA_image -m MD_image -s skeleton_mask_file
 
 Mandatory arguments:
 -f <FA_image>: The fractional anisotropy image, brain extracted, Nifti format
@@ -80,7 +92,7 @@ Mandatory arguments:
 -t: Troubleshooting, temporary files (folder psmdtemp) will not be deleted
 ```
 
-Type `./psmd.sh -h` for usage information on the command line.
+Use `apptainer run psmd.sif -h` for usage information on the command line.
 
 ## License & Referencing
 
