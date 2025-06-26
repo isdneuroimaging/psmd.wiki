@@ -22,10 +22,10 @@ docker pull ghcr.io/miac-research/psmd:latest
 docker tag ghcr.io/miac-research/psmd:latest psmd:latest
 ```
 
-Although not recommended, you can also run the PSMD script using your local FSL installation (version 6.0.1 and newer).
+> [!NOTE]
+> You can ascertain how this image was built from public sources by reviewing the corresponding [Dockerfile](https://github.com/miac-research/psmd/blob/main/container/Dockerfile) in this repository. You can also build the image yourself using the Dockerfile if you prefer.
 
-> [!IMPORTANT] 
-> The terms of the [FSL license](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Licence) apply! But the PSMD tool itself is neither part of nor affiliated with FSL.  
+Although not recommended, you can also run the PSMD script using your local FSL installation (version 6.0.1 and newer).
 
 ## DTI input data requirements
 
@@ -103,3 +103,6 @@ For the PSMD pipeline, cite the [main PSMD paper](https://www.doi.org/10.1002/an
 > Baykara E, Gesierich B, Adam R, Tuladhar AM, Biesbroek JM, Koek HL, Ropele S, Jouvent E, Alzheimer's Disease Neuroimaging Initiative (ADNI), Chabriat H, Ertl-Wagner B, Ewers M, Schmidt R, de Leeuw FE, Biessels GJ, Dichgans M, Duering M. A novel imaging marker for small vessel disease based on skeletonization of white matter tracts and diffusion histograms. Annals of Neurology 2016 80(4):581-92 [DOI:10.1002/ana.24758](https://www.doi.org/10.1002/ana.24758)
 
 For FSL-TBSS: Follow the guidelines provided at the [TBSS page](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/TBSS)!
+
+> [!IMPORTANT] 
+> The terms of the [FSL license](http://fsl.fmrib.ox.ac.uk/fsl/fslwiki/Licence) apply. However, please note that the PSMD tool is neither part of nor affiliated with FSL.
