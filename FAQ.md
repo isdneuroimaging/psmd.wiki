@@ -35,11 +35,12 @@ We recommend the following parameters:
 
 ### Different results using different FSL versions or operating systems
 
-Different environments, such as FSL version or operating system, can indeed cause slight differences in PSMD/MSMD values. In order to get a consistent environment and results, consider using the [PSMD Singularity container](https://github.com/miac-research/psmd/tree/main/singularity).
-Also, make sure to always use the same [version/release](https://github.com/miac-research/psmd/releases) of PSMD to get consistent results.
+Different environments, such as FSL version or operating system, can indeed cause slight differences in PSMD/MSMD values. In order to get a consistent environment and results, consider using the [PSMD pre-built container image](https://github.com/miac-research/psmd/pkgs/container/psmd).
+
+In any case, make sure to always use the same [version/release](https://github.com/miac-research/psmd/releases) of PSMD within your project.
 
 ## Troubleshooting
 
 ### dc not installed
 
-On some Linux operating systems, the PSMD script might abort. Using the verbose option -v, you might see the error message dc not found. In this case, the program dc(which is needed by FSL) is not installed. You can correct this by installing with your package manager, e.g. for Ubuntu: sudo apt -y install dc. Such dependency problems can be avoided completely by using the [container version](https://github.com/miac-research/psmd/tree/main/singularity).
+On some Linux operating systems, the PSMD script might abort. Using the verbose option -v, you might see the error message dc not found. In this case, the program dc(which is needed by FSL) is not installed. You can correct this by installing with your package manager, e.g. for Ubuntu: sudo apt -y install dc. Such dependency problems can be avoided completely by using the [pre-built container image](https://github.com/miac-research/psmd/pkgs/container/psmd).
