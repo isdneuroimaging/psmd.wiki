@@ -40,7 +40,7 @@ Although not recommended, you can also run the PSMD script using your local FSL 
 
 The following commands show usage with **Apptainer**. Make sure to bind the path with your data into the container with the `-B` command. In the examples below, both the container image (`psmd.sif` file) and the data is in the current working directory `$(pwd)`.  
 
-With **Docker**, use the `docker run --rm` command and mount your data directory e.g. to the container folder `/data` using the option `-v`, e.g. `-v $(pwd):/data`.
+Please see the next section for usage with Docker (or Podman).
 
 ```
 apptainer run -B $(pwd) psmd.sif -d <DWI_data> -b <bvals> -r <bvecs> -s <skeleton_mask>
@@ -96,7 +96,9 @@ Use `apptainer run psmd.sif -h` for usage information on the command line.
 
 ## Usage with Docker
 
-Using Docker instead of Apptainer uses very similar commands. However, you need to bind the folder with your data to the container (Docker `-v` option). We recommend to bin to the folder `/data`. This is an example how to run the pipeline for fully processed and fitted DTI images, binding your current working directory `$PWD` to `/data`. Please note that the option `-w` sets also working directory inside container.
+Using Docker instead of Apptainer uses very similar commands. However, you need to bind the folder with your data to the container (Docker option `-v`). We recommend to bin to the folder `/data`. 
+
+The following example uses the local container image `psmd:latest` and runs the pipeline for fully processed and fitted DTI images, while binding your current working directory `$PWD` to `/data`. The Docker option `-w` is also required, as it sets the correct working directory inside the container.
 
 ```
 docker run --rm -v "$PWD":/data -w /data psmd:latest -f FA_image -m MD_image -s skeleton_mask_file
