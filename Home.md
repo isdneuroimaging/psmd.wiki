@@ -42,6 +42,8 @@ The following commands show usage with **Apptainer**. Make sure to bind the path
 
 Please see the next section for usage with Docker (or Podman).
 
+
+
 ```
 apptainer run -B $(pwd) psmd.sif -d <DWI_data> -b <bvals> -r <bvecs> -s <skeleton_mask>
 
@@ -106,6 +108,9 @@ docker run --rm -v "$PWD":/data -w /data psmd:latest -f FA_image -m MD_image -s 
 
 Use `docker run --rm psmd:latest -h` for usage information on the command line.
 
+> [!TIP] 
+> You might get write permission issues, especially under Linux. In that case, (temporarily) allow write permissions for everyone (`chmod 777`).  
+> **In general, we recommend using Apptainer instead of Docker whenever possible.**
 
 
 ## License & Referencing
