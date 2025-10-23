@@ -34,7 +34,7 @@ Although not recommended, you can also run the PSMD script using your local FSL 
 - As an alternative, already processed fractional anisotropy (FA) and mean diffusivity (MD) can be used as input. However, this is not recommended, since correct pre-processing of data (especially brain extraction) is crucial. Therefore, we recommend to let the script handle pre-processing.
 - DTI data should undergo quick visual inspection to exclude large artefacts. No further human intervention is required in subsequent steps.
 
-## Usage
+## Usage with Apptainer
 
 ### Pipeline for unprocessed DTI data:
 
@@ -93,6 +93,18 @@ Mandatory arguments:
 ```
 
 Use `apptainer run psmd.sif -h` for usage information on the command line.
+
+## Usage with Docker
+
+Using Docker instead of Apptainer uses very similar commands. However, you need to bind the folder with your data to the container (Docker `-v` option). We recommend to bin to the folder `/data`. This is an example how to run the pipeline for fully processed and fitted DTI images, binding your current working directory `$PWD` to `/data`. Please note that the option `-w` sets also working directory inside container.
+
+```
+docker run --rm -v "$PWD":/data -w /data psmd:latest -f FA_image -m MD_image -s skeleton_mask_file
+```
+
+Use `docker run --rm psmd:latest -h` for usage information on the command line.
+
+
 
 ## License & Referencing
 
